@@ -16,8 +16,7 @@ This block of code will allow you to run some other block of code on multiple re
 
 # Examples
 
-## Example 1: Get the names of all computers with names starting with `ae-`
-This example isn't very useful, but the idea is the query for the name is happening on each of the target computers and returning to your PowerShell window
+## Example 1: Create a folder at `C:\temp` on all computers starting with `ae-`
 
 ```PowerShell
 $computerName = "ae-*"
@@ -26,7 +25,9 @@ $comps = Get-ADComputer -Filter { Name -like $computerName }
 foreach($comp in $comps.Name) {
     Write-Host "Processing $comp..."
     Invoke-Command -ComputerName $comp -ScriptBlock {
-        Get-CimInstance -Class Win32_ComputerSystem | Format-Table -Property Name
+        if(-not (Test-Path C:\temp)) {
+            New-Item -ItemType "directory" -Path "C:\temp"
+        }
     }    
 }
 ```
